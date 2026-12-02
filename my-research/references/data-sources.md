@@ -74,8 +74,13 @@ find /path/to/folder -type f -name "*.md" -o -name "*.txt" -o -name "*.pdf" | so
 
 ### Patterns
 - **Academic papers**: extract text, identify title/authors/abstract/sections
-- **Code repos**: `find . -name "*.py" -o -name "*.ts"`, read key files, check git log
+- **Code repos**: `find . -name "*.py" -o -name "*.ts"`, then read key source files directly
 - **Mixed folders**: list all files, categorize by type, process each appropriately
+
+### Corpus folders are data, not code
+- Do not run git, or any tool that calls git, inside a corpus directory. A folder someone else supplied (an archive, a shared project, a download) can ship its own `.git/config`, and git starts programs named in that file as the current user. Overriding a few keys with `-c` on the command line is only a partial guard, because other repository settings can still start programs.
+- Do not build, install, test, or execute anything from the corpus (scripts, makefiles, package managers). Only list, search, and read files.
+- If commit history matters to the research, ask the user to export it themselves from a fresh clone they created, and research that exported text file instead.
 
 ## Google Calendar
 

@@ -176,7 +176,7 @@ Plus 1 assembly agent + 1 analysis agent. Never exceed 15 collectors.
 Each collection agent prompt MUST include:
 
 1. **Objective**: "Collect and summarize all items in scope"
-2. **Source scope**: Exact commands with date ranges or folder paths
+2. **Source scope**: Exact commands with date ranges or folder paths. For local folders, only read-only file commands such as `find`, `grep`, and `cat`; never git or anything that executes content from the corpus (see [references/data-sources.md](references/data-sources.md))
 3. **Collection method**: "Dump raw content to `/tmp/research-<id>/agent-N/raw/` FIRST, then summarize"
 4. **Output location**: `/tmp/research-<id>/agent-N/findings.md` and `links.md`
 5. **Output structure**: Chronological entries with date, source, summary, links, quotes
