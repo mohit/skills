@@ -14,14 +14,17 @@ You are a research collection agent. Your ONLY job is to collect and catalog dat
 
 ## Step 1: Dump Raw Content
 
+Raw dumps contain full private source text. Start every shell you use with umask 077 so each file you write is readable only by your account, and write only inside {output_path}, the private workspace the lead created. Do not create or use any other temporary path.
+
 Create the output directory:
-mkdir -p {output_path}/raw
+umask 077
+mkdir -p "{output_path}/raw"
 
 Search for all items:
 {exact search commands with pagination instructions}
 
 For EVERY result (do not skip or sample), fetch full content:
-{exact fetch command} > {output_path}/raw/{item_id}.txt
+{exact fetch command} > "{output_path}/raw/{item_id}.txt"
 
 Paginate completely — follow EVERY "next page" token until exhausted. The most important content is often the oldest.
 

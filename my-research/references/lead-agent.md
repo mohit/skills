@@ -73,20 +73,20 @@ Key instruction: "Your ONLY job is analysis. The data is already collected. Read
 After Wave 1, before spawning Wave 2:
 ```bash
 # Sizes
-wc -l /tmp/research-<id>/agent-*/findings.md
+wc -l "$RESEARCH_DIR"/agent-*/findings.md
 
 # Entry counts per agent
-for f in /tmp/research-<id>/agent-*/findings.md; do
+for f in "$RESEARCH_DIR"/agent-*/findings.md; do
   echo "$f: $(grep -c '^### ' "$f") entries"
 done
 
 # Raw dumps vs summaries (if agents used dump-first)
-for d in /tmp/research-<id>/agent-*/raw; do
+for d in "$RESEARCH_DIR"/agent-*/raw; do
   echo "$d: $(find "$d" -type f 2>/dev/null | wc -l) files"
 done
 
 # Boundary check — first and last entry dates
-for f in /tmp/research-<id>/agent-*/findings.md; do
+for f in "$RESEARCH_DIR"/agent-*/findings.md; do
   echo "=== $f ==="
   grep "^### " "$f" | head -1
   grep "^### " "$f" | tail -1
@@ -98,8 +98,8 @@ done
 
 After Wave 2, before spawning Wave 3:
 ```bash
-COMBINED=$(cat /tmp/research-<id>/agent-*/findings.md | wc -l)
-ASSEMBLED=$(wc -l < /tmp/research-<id>/assembled-archive.md)
+COMBINED=$(cat "$RESEARCH_DIR"/agent-*/findings.md | wc -l)
+ASSEMBLED=$(wc -l < "$RESEARCH_DIR"/assembled-archive.md)
 echo "Input: $COMBINED lines → Output: $ASSEMBLED lines ($(( ASSEMBLED * 100 / COMBINED ))%)"
 ```
 - If output < 70% of input, assembly over-compressed. Re-run with explicit: "You produced {N} lines from {M} lines of input. That's too much compression. Preserve every entry — just clean and deduplicate."
