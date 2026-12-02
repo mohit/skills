@@ -16,7 +16,7 @@ gog gmail search --account <account> "<query>" --limit 50 [--page <token>]
 gog gmail get <messageId> --account <account> --plain
 ```
 - `--plain` strips HTML, returns text body
-- Dump to file for processing: `> /tmp/research-<id>/emails/<messageId>.txt`
+- Dump to file for processing, only inside the private workspace from SKILL.md Phase 1 and from a shell that has run `umask 077`: `> "$RESEARCH_DIR/agent-N/raw/<messageId>.txt"`
 
 ### Patterns
 - **Person archive**: `"from:person OR to:person"` across all accounts
