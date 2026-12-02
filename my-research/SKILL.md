@@ -83,7 +83,7 @@ User Query
 
 Spawn **collection agents** in parallel. Each collector:
 - Has a specific, narrow scope (time range, folder, account)
-- Dumps ALL raw content to files FIRST: `/tmp/research-<id>/agent-N/raw/<item-id>.txt`
+- Dumps ALL raw content to files FIRST: `/tmp/research-<id>/agent-N/raw/<n>.txt`, numbered, with `index.tsv` mapping each number to its item (never name files after corpus values)
 - THEN reads through raw files and writes structured findings to `/tmp/research-<id>/agent-N/findings.md`
 - Reports statistics: items found, items processed, gaps detected
 
@@ -176,7 +176,7 @@ Plus 1 assembly agent + 1 analysis agent. Never exceed 15 collectors.
 Each collection agent prompt MUST include:
 
 1. **Objective**: "Collect and summarize all items in scope"
-2. **Source scope**: Exact commands with date ranges or folder paths
+2. **Source scope**: Exact commands with date ranges or folder paths, taken from [references/data-sources.md](references/data-sources.md). Corpus values (file names, note titles, ids, subjects) appear only as quoted shell variables, never pasted into command text
 3. **Collection method**: "Dump raw content to `/tmp/research-<id>/agent-N/raw/` FIRST, then summarize"
 4. **Output location**: `/tmp/research-<id>/agent-N/findings.md` and `links.md`
 5. **Output structure**: Chronological entries with date, source, summary, links, quotes

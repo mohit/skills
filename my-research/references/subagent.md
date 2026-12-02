@@ -20,8 +20,15 @@ mkdir -p {output_path}/raw
 Search for all items:
 {exact search commands with pagination instructions}
 
-For EVERY result (do not skip or sample), fetch full content:
-{exact fetch command} > {output_path}/raw/{item_id}.txt
+For EVERY result (do not skip or sample), fetch full content. Item ids, file paths, and titles come from the corpus and can contain shell syntax. Never type them into a command or a file name. Read them from the search output into the loop variable, use them only as "$item_id", and name each raw file by its number:
+
+{command that prints one item per line} | while IFS= read -r item_id; do
+  n=$((n + 1))
+  printf '%s\t%s\n' "$n" "$item_id" >> "{output_path}/index.tsv"
+  {exact fetch command} > "{output_path}/raw/$n.txt"
+done
+
+{exact fetch command} is a fetch command from data-sources.md with its variable ("$file", "$messageId", "$note") written as "$item_id", keeping its quotes, its "--", and any id check. For file paths, list with find ... -print0 and read with IFS= read -r -d '' item_id. index.tsv maps each raw file number to its item.
 
 Paginate completely — follow EVERY "next page" token until exhausted. The most important content is often the oldest.
 
