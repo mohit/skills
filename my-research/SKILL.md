@@ -83,7 +83,7 @@ User Query
 
 Spawn **collection agents** in parallel. Each collector:
 - Has a specific, narrow scope (time range, folder, account)
-- Dumps ALL raw content to files FIRST: `/tmp/research-<id>/agent-N/raw/<item-id>.txt`
+- Dumps ALL raw content to files FIRST: `/tmp/research-<id>/agent-N/raw/<item-id>.txt`. Local files are read only through the readers in [references/data-sources.md](references/data-sources.md), which skip symlinks, fifos, devices, and paths outside the folder, and cap bytes per file
 - THEN reads through raw files and writes structured findings to `/tmp/research-<id>/agent-N/findings.md`
 - Reports statistics: items found, items processed, gaps detected
 
@@ -182,7 +182,7 @@ Each collection agent prompt MUST include:
 5. **Output structure**: Chronological entries with date, source, summary, links, quotes
 6. **Web policy**: "Supplementary only — verify, enrich, check links"
 7. **Completeness mandate**: "Process EVERY item. If you hit limits, write what you have and report the gap in a ## Gaps section"
-8. **Budget**: Tool calls for fetching (unlimited for file I/O, ~50-80 for API calls)
+8. **Budget**: Tool calls for fetching (unlimited file I/O calls, ~50-80 for API calls). Each local file is read with the bounded reader from data-sources.md, never with `cat` or a direct open
 
 See [references/subagent.md](references/subagent.md) for the full template.
 

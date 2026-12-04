@@ -23,6 +23,8 @@ Search for all items:
 For EVERY result (do not skip or sample), fetch full content:
 {exact fetch command} > {output_path}/raw/{item_id}.txt
 
+For local folders, the fetch command is the bounded reader from data-sources.md with CORPUS_ROOT set to the folder. Never cat, open, or pdftotext a corpus path directly; skip any file the reader refuses and list it under ## Gaps.
+
 Paginate completely — follow EVERY "next page" token until exhausted. The most important content is often the oldest.
 
 ## Step 2: Process Raw Files
@@ -73,7 +75,7 @@ At the end of findings.md, add:
 3. If these numbers differ by >20%, you skipped items. Go back and process them.
 4. Check your Statistics section — do the numbers add up?
 
-Budget: {N} tool calls for API fetching, unlimited for file read/write.
+Budget: {N} tool calls for API fetching, unlimited file read/write calls (each local file read through the bounded reader, which caps bytes per file).
 ```
 
 ---
