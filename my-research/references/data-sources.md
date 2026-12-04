@@ -59,12 +59,23 @@ obsidian-cli read "note-name" --vault <vault-name>
 ## Local Files (documents, papers, code)
 
 ### PDF text extraction
+Files in a researched folder are untrusted data. Set `PDF_PATH` to the PDF's
+absolute path (e.g. `PDF_PATH="$(realpath -- 'paper.pdf')"`) and run the
+extractor from a trusted directory, never from inside the folder: a folder can
+plant modules named like the PDF library that the interpreter would load from
+its working directory. Pass the path only as an argument; never splice it into
+code.
+
 ```bash
 # If pdftotext available
-pdftotext file.pdf -
+(cd / && pdftotext "$PDF_PATH" -)
 
-# Or use python
-python3 -c "import fitz; doc=fitz.open('file.pdf'); [print(p.get_text()) for p in doc]"
+# Or use PyMuPDF. Needs Python 3.11+ for -P, which keeps the working
+# directory off the module path; older versions refuse the flag and run nothing.
+(cd / && python3 -P -c 'import sys, fitz
+doc = fitz.open(sys.argv[1])
+for page in doc:
+    print(page.get_text())' "$PDF_PATH")
 ```
 
 ### Directory traversal
@@ -74,7 +85,7 @@ find /path/to/folder -type f -name "*.md" -o -name "*.txt" -o -name "*.pdf" | so
 
 ### Patterns
 - **Academic papers**: extract text, identify title/authors/abstract/sections
-- **Code repos**: `find . -name "*.py" -o -name "*.ts"`, read key files, check git log
+- **Code repos**: `find /path/to/repo -name "*.py" -o -name "*.ts"`, read key files, check git log; read files only, never run the repo's code, interpreters, or build tools from inside it
 - **Mixed folders**: list all files, categorize by type, process each appropriately
 
 ## Google Calendar
